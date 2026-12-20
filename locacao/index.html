@@ -74,7 +74,7 @@ if(enviando||enviado)return;
 var dados=new URLSearchParams();
 for(var i=0;i<campos.length;i++){var el=document.getElementById(campos[i][0]);var valor=el.value.trim();if(!valor){status.textContent='Preencha todos os campos para enviar a proposta.';el.focus();return}dados.append(campos[i][1],valor)}
 if(!document.getElementById('autorizacao').checked){status.textContent='Marque a autorização para a Aluga Fácil analisar seus dados.';document.getElementById('autorizacao').focus();return}
-dados.append('entry.1745426345','Autorizo a Aluga Fácil a analisar os dados informados para aprovação da minha proposta de locação.');
+dados.append('entry.745426345','Autorizo a Aluga Fácil a analisar os dados informados para aprovação da minha proposta de locação.');
 dados.append('fvv','1');dados.append('pageHistory','0');
 enviando=true;btn.disabled=true;btn.textContent='Enviando…';status.textContent='Enviando sua proposta…';
 fetch('https://docs.google.com/forms/d/e/1FAIpQLSeW_x2le6Z35bMShhCL33_GBbXVdKUsoDpnGetYuAYNCQ20hQ/formResponse',{method:'POST',mode:'no-cors',credentials:'omit',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:dados.toString()})
