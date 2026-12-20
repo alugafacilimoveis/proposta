@@ -66,7 +66,7 @@ footer{text-align:center;color:var(--muted);line-height:1.6;margin-top:26px;font
 <script>
 fetch('../').then(function(r){return r.text()}).then(function(html){var doc=new DOMParser().parseFromString(html,'text/html');var img=doc.querySelector('img[alt*="Aluga"]');if(img&&img.getAttribute('src'))document.getElementById('logo').src=img.getAttribute('src')}).catch(function(){});
 (function(){
-var campos=[['nome','entry.1400544750'],['profissao','entry.927767186'],['cpf','entry.1635473561'],['endereco','entry.1134749692'],['ref1-nome','entry.1667740370'],['ref1-telefone','entry.1538630759'],['ref2-nome','entry.1533299544'],['ref2-telefone','entry.1590520578'],['fam1-nome','entry.176634427'],['fam1-telefone','entry.1222946695'],['fam2-nome','entry.1615940906'],['fam2-telefone','entry.1229959500'],['imob-nome','entry.1474039976'],['imob-telefone','entry.1496929283'],['renda','entry.1614297619']];
+var campos=[['nome','entry.1400544750'],['profissao','entry.927767186'],['cpf','entry.930470239'],['endereco','entry.588631371'],['ref1-nome','entry.1879539880'],['ref1-telefone','entry.2074041251'],['ref2-nome','entry.1983940505'],['ref2-telefone','entry.1488067646'],['fam1-nome','entry.1303833712'],['fam1-telefone','entry.734095937'],['fam2-nome','entry.34519451'],['fam2-telefone','entry.861271418'],['imob-nome','entry.519004622'],['imob-telefone','entry.1547317917'],['renda','entry.1209775344']];
 var form=document.getElementById('form-locacao'),btn=document.getElementById('btn-enviar'),status=document.getElementById('status'),enviando=false,enviado=false;
 form.addEventListener('submit',function(ev){
 ev.preventDefault();
@@ -74,7 +74,7 @@ if(enviando||enviado)return;
 var dados=new URLSearchParams();
 for(var i=0;i<campos.length;i++){var el=document.getElementById(campos[i][0]);var valor=el.value.trim();if(!valor){status.textContent='Preencha todos os campos para enviar a proposta.';el.focus();return}dados.append(campos[i][1],valor)}
 if(!document.getElementById('autorizacao').checked){status.textContent='Marque a autorização para a Aluga Fácil analisar seus dados.';document.getElementById('autorizacao').focus();return}
-dados.append('entry.1100558746','Autorizo a Aluga Fácil a analisar os dados informados para aprovação da minha proposta de locação.');
+dados.append('entry.1745426345','Autorizo a Aluga Fácil a analisar os dados informados para aprovação da minha proposta de locação.');
 dados.append('fvv','1');dados.append('pageHistory','0');
 enviando=true;btn.disabled=true;btn.textContent='Enviando…';status.textContent='Enviando sua proposta…';
 fetch('https://docs.google.com/forms/d/e/1FAIpQLSeW_x2le6Z35bMShhCL33_GBbXVdKUsoDpnGetYuAYNCQ20hQ/formResponse',{method:'POST',mode:'no-cors',credentials:'omit',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:dados.toString()})
