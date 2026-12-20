@@ -626,7 +626,7 @@
   btn.removeAttribute('target'); btn.removeAttribute('rel'); btn.href='#';
   document.addEventListener('input',function(){ btn.href='#'; btn.removeAttribute('target'); });
   function valor(id){ var el=document.getElementById(id)||form.querySelector('[name="'+id+'"]'); return el?el.value.trim():''; }
-  function assuntos(){ var els=document.querySelectorAll('section,div,li,p'); for(var i=0;i<els.length;i++){ var t=(els[i].innerText||'').trim(); if(t.indexOf('FGTS')>-1 && t.length<600) return t.replace(/\s+/g,' '); } return 'Regra de liberação do FGTS e custo de escritura/registro, conforme combinado.'; }
+  function assuntos(){ return '1. Verificar regra de liberação de FGTS. 2. Verificar valor de escritura e registro do imóvel.'; }
   var enviando=false, enviado=false;
   function enviar(){
     if(enviando||enviado) return;
