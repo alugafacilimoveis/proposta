@@ -663,3 +663,17 @@
   document.addEventListener('submit',function(ev){ ev.preventDefault(); ev.stopPropagation(); enviar(); },true);
 })();
 </script>
+<script>
+(function(){
+  document.querySelectorAll('p,li').forEach(function(el){
+    var t=el.textContent||'';
+    if(t.indexOf('direto para o WhatsApp')>-1) el.textContent='Preencha em menos de um minuto. Sua proposta é enviada diretamente para a Aluga Fácil.';
+    else if(t.indexOf('Enviar proposta no WhatsApp')>-1) el.textContent='Toque em “Enviar proposta” — sua proposta é enviada direto para a Aluga Fácil.';
+    else if(t.indexOf('Confira e envie na conversa')>-1) el.textContent='Veja a confirmação “Proposta enviada” aqui na página. Pronto!';
+    else if(t.indexOf('o WhatsApp abre com ela')>-1) el.textContent='Escreva o valor e as condições da sua proposta e toque no botão verde para enviar.';
+    else if(t.indexOf('Ao tocar no botão verde, o WhatsApp abre')>-1) el.textContent='Ao tocar no botão, sua proposta será enviada para a Aluga Fácil e você verá a confirmação aqui.';
+  });
+  var btn=document.getElementById('btn-wa');
+  if(btn && btn.textContent.indexOf('WhatsApp')>-1){ var ic=btn.querySelector('svg'); if(ic) ic.remove(); btn.textContent='Enviar proposta'; btn.href='#'; btn.removeAttribute('target'); }
+})();
+</script>
