@@ -1,0 +1,39 @@
+name: Variantes payload locacao
+on: workflow_dispatch
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Variantes payload
+        run: |
+          python3 <<'PY'
+          import re, time, urllib.request, urllib.parse, http.cookiejar, datetime, uuid
+          base='https://docs.google.com/forms/d/e/1FAIpQLSeW_x2le6Z35bMShhCL33_GBbXVdKUsoDpnGetYuAYNCQ20hQ'
+          def sessao():
+              cj=http.cookiejar.CookieJar(); op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj)); op.addheaders=[('User-Agent','Mozilla/5.0')]
+              html=op.open(base+'/viewform').read().decode('utf-8','ignore'); return op,html
+          def hidden(html,name):
+              m=re.search(r'name="'+name+r'"[^>]*value="([^"]*)"',html) or re.search(r'value="([^"]*)"[^>]*name="'+name+r'"',html)
+              return m.group(1) if m else ''
+          base_dados={'entry.1400544750':'TESTE DA HELENA','entry.927767186':'TESTE DA HELENA','entry.930470239':'000.000.000-00','entry.588631371':'TESTE DA HELENA endereco de teste','entry.1879539880':'TESTE DA HELENA','entry.2074041251':'(32) 90000-0000','entry.1983940505':'TESTE DA HELENA','entry.1488067646':'(32) 90000-0000','entry.1303833712':'TESTE DA HELENA','entry.734095937':'(32) 90000-0000','entry.34519451':'TESTE DA HELENA','entry.861271418':'(32) 90000-0000','entry.519004622':'TESTE DA HELENA','entry.1547317917':'(32) 90000-0000','entry.1209775344':'TESTE DA HELENA R$ 0','entry.745426345':'Autorizo a Aluga Facil a analisar os dados informados para aprovacao da minha proposta de locacao.'}
+          def tentar(nome,extra,multipart=False):
+              op,html=sessao(); dados=dict(base_dados); dados.update({'fvv':'1','partialResponse':hidden(html,'partialResponse'),'pageHistory':'0','fbzx':hidden(html,'fbzx'),'submissionTimestamp':str(int(time.time()*1000))}); dados.update(extra)
+              print('TESTE',nome,datetime.datetime.now(datetime.timezone.utc).isoformat())
+              if multipart:
+                  b='----'+uuid.uuid4().hex; body=b''
+                  for k,v in dados.items(): body+=('--'+b+'\r\nContent-Disposition: form-data; name="'+k+'"\r\n\r\n'+v+'\r\n').encode()
+                  body+=('--'+b+'--\r\n').encode(); headers={'Referer':base+'/viewform','Content-Type':'multipart/form-data; boundary='+b}
+              else:
+                  body=urllib.parse.urlencode(dados).encode(); headers={'Referer':base+'/viewform'}
+              req=urllib.request.Request(base+'/formResponse',data=body,headers=headers)
+              try:
+                  resp=op.open(req); code=resp.status; respbody=resp.read().decode('utf-8','ignore')
+              except urllib.error.HTTPError as e:
+                  code=e.code; respbody=e.read().decode('utf-8','ignore')
+              t=re.sub(r'<script.*?</script>',' ',respbody,flags=re.S); t=re.sub(r'<style.*?</style>',' ',t,flags=re.S); t=re.sub(r'<[^>]+>',' ',t); t=re.sub(r'\s+',' ',t).strip()
+              print('HTTP',code,'registrada' if 'registrada' in t else '')
+              for m in re.finditer(r'required question',t): print('ERRO-CONTEXTO',t[max(0,m.start()-160):m.start()+40])
+          tentar('multipart',{},True)
+          tentar('sentinel',{k+'_sentinel':'' for k in list(base_dados)})
+          op,html=sessao(); tentar('draftResponse',{'draftResponse':'[null,null,"'+hidden(html,'fbzx')+'"]'})
+          PY
