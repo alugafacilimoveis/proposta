@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análise de Garantia Aluga Fácil Imóveis</title>
+<meta name="description" content="Envie seus dados para a Aluga Fácil aprovar sua proposta de locação.">
+<style>
+:root{--blue:#1764b8;--blue-dark:#0d3f79;--red:#e30613;--green:#1faa55;--green-dark:#14803d;--yellow:#ffc400;--ink:#17324f;--muted:#5b6b7d;--card:#fff;--line:#d7e1ec;--bg1:#eaf3f9;--bg2:#f7fafc}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg1),var(--bg2));min-height:100vh}
+.stripes{display:flex;height:8px}.stripes i{flex:1}.stripes i:nth-child(1){background:var(--red)}.stripes i:nth-child(2){background:var(--blue)}.stripes i:nth-child(3){background:var(--green)}.stripes i:nth-child(4){background:var(--yellow)}
+main{width:min(680px,100% - 32px);margin:0 auto;padding:28px 0 36px}
+.brand{text-align:center;margin-bottom:20px}.brand img{max-width:min(320px,82vw);max-height:120px;object-fit:contain;background:#fff;border-radius:16px;padding:10px 18px;box-shadow:0 8px 24px rgba(13,63,121,.12)}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.12;text-align:center;margin:8px 0 12px;color:var(--ink)}h1 span{color:var(--red)}
+.lead{text-align:center;color:var(--muted);font-size:18px;line-height:1.5;margin:0 auto 22px;max-width:560px}
+.steps{display:grid;gap:10px;margin:0 0 22px}.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 4px 14px rgba(13,63,121,.06)}.step b{background:var(--blue);color:#fff;border-radius:999px;width:28px;height:28px;display:grid;place-items:center;flex:0 0 28px}.step p{margin:3px 0 0;line-height:1.45}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px;box-shadow:0 14px 34px rgba(13,63,121,.12)}
+.card h2{margin:0 0 6px;font-size:26px}.card h3{margin:24px 0 14px;font-size:20px;color:var(--blue-dark)}.opcional{color:var(--muted);font-weight:600;font-size:15px}.fiador-opcoes{display:flex;gap:12px;margin-bottom:16px}.fiador-opcoes label{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:14px;text-align:center;cursor:pointer;margin:0}.fiador-opcoes input{width:20px;height:20px;accent-color:var(--green);vertical-align:-4px;margin-right:8px}.card .intro{color:var(--muted);line-height:1.5;margin:0 0 20px}
+.field{margin-bottom:16px}label{display:block;font-weight:700;margin-bottom:7px}
+input[type=text],input[type=tel]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:14px;font-size:17px;color:var(--ink);background:#fff}input:focus{outline:3px solid rgba(23,100,184,.2);border-color:var(--blue)}
+input[type=file]{width:100%;border:1.5px dashed var(--line);border-radius:12px;padding:12px;font-size:15px;color:var(--ink);background:#f7fbff}
+.autorizacao{display:flex;gap:12px;align-items:flex-start;background:#f2f7fc;border:1px solid var(--line);border-radius:14px;padding:16px;margin:20px 0}.autorizacao input{width:24px;height:24px;flex:0 0 24px;margin-top:2px;accent-color:var(--green)}.autorizacao label{font-weight:600;line-height:1.5;margin:0}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--green);color:#fff;font-size:21px;font-weight:800;padding:18px;cursor:pointer;box-shadow:0 10px 22px rgba(31,170,85,.3)}.btn:active{background:var(--green-dark)}.btn[disabled]{opacity:.75}
+.hint{text-align:center;color:var(--muted);line-height:1.5;margin:16px 4px 0}
+footer{text-align:center;color:var(--muted);line-height:1.6;margin-top:26px;font-size:15px}footer strong{color:var(--ink)}footer .creci{white-space:nowrap}
+@media (prefers-color-scheme:dark){body{background:linear-gradient(180deg,#07192e,#0b223d);color:#eef5fc}h1{color:#eef5fc}.lead,.card .intro,.hint,footer{color:#b9cbdd}.card,.step{background:#102a47;border-color:#24486e}.step p{color:#eef5fc}input[type=text],input[type=tel]{background:#0b223d;color:#eef5fc;border-color:#2c537c}.autorizacao{background:#0b223d;border-color:#24486e}footer strong{color:#fff}}
+</style>
+</head>
+<body>
+<div class="stripes"><i></i><i></i><i></i><i></i></div>
+<main>
+<div class="brand"><img id="logo" alt="Aluga Fácil Imóveis"></div>
+<h1>Análise <span>de garantia</span></h1>
+<p class="lead">Preencha seus dados para a Aluga Fácil analisar e aprovar sua proposta de locação. Sua proposta é enviada diretamente para a Aluga Fácil. Após a análise, iremos lhe informar se seu cadastro foi aprovado e qual garantia estará disponível para você.</p>
+<div class="steps">
+<div class="step"><b>1</b><p>Preencha seus dados.</p></div>
+<div class="step"><b>2</b><p>Toque em “Enviar proposta” — seus dados são enviados direto para a Aluga Fácil.</p></div>
+<div class="step"><b>3</b><p>Veja a confirmação “Proposta enviada” aqui na página. Pronto!</p></div>
+</div>
+<section class="card">
+<h2>Seus dados</h2>
+<p class="intro">Preencha os campos obrigatórios e toque no botão verde para enviar.</p>
+<form id="form-locacao" novalidate>
+<div class="field"><label for="imovel">Imóvel — referência do site e endereço *</label><input id="imovel" type="text" placeholder="Ex.: ref. 1234 — Rua Exemplo, 100, Centro" required></div>
+<h3>Primeiro locatário</h3>
+<div class="field"><label for="nome">Nome completo *</label><input id="nome" type="text" autocomplete="name" required></div>
+<div class="field"><label for="profissao">Profissão *</label><input id="profissao" type="text" required></div>
+<div class="field"><label for="cpf">CPF *</label><input id="cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" required></div>
+<div class="field"><label for="endereco">Endereço *</label><input id="endereco" type="text" autocomplete="street-address" required></div>
+<div class="field"><label for="renda">Renda *</label><input id="renda" type="text" inputmode="decimal" placeholder="Ex.: R$ 5.000 por mês" required></div>
+<div class="field"><label for="doc1-identidade">Identidade ou carteira de motorista (foto ou PDF) *</label><input id="doc1-identidade" type="file" accept="image/*,.pdf" required></div>
+<div class="field"><label for="doc1-endereco">Comprovante de endereço (foto ou PDF) *</label><input id="doc1-endereco" type="file" accept="image/*,.pdf" required></div>
+<div class="field"><label for="doc1-renda">Comprovante de renda (foto ou PDF) *</label><input id="doc1-renda" type="file" accept="image/*,.pdf" required></div>
+<h3>Segundo locatário <span class="opcional">(se houver)</span></h3>
+<div class="field"><label for="nome2">Nome completo</label><input id="nome2" type="text"></div>
+<div class="field"><label for="profissao2">Profissão</label><input id="profissao2" type="text"></div>
+<div class="field"><label for="cpf2">CPF</label><input id="cpf2" type="text" inputmode="numeric" placeholder="000.000.000-00"></div>
+<div class="field"><label for="endereco2">Endereço</label><input id="endereco2" type="text"></div>
+<div class="field"><label for="renda2">Renda</label><input id="renda2" type="text" inputmode="decimal" placeholder="Ex.: R$ 5.000 por mês"></div>
+<div class="field"><label for="doc2-identidade">Identidade ou carteira de motorista do segundo locatário (foto ou PDF)</label><input id="doc2-identidade" type="file" accept="image/*,.pdf"></div>
+<div class="field"><label for="doc2-endereco">Comprovante de endereço do segundo locatário (foto ou PDF)</label><input id="doc2-endereco" type="file" accept="image/*,.pdf"></div>
+<div class="field"><label for="doc2-renda">Comprovante de renda do segundo locatário (foto ou PDF)</label><input id="doc2-renda" type="file" accept="image/*,.pdf"></div>
+<h3>Tem fiador?</h3>
+<div class="fiador-opcoes"><label><input type="radio" name="tem-fiador" value="sim">Sim, tenho fiador</label><label><input type="radio" name="tem-fiador" value="nao" checked>Não tenho</label></div>
+<div id="fiador-campos" hidden>
+<div class="field"><label for="fiador-nome">Nome completo do fiador *</label><input id="fiador-nome" type="text"></div>
+<div class="field"><label for="fiador-cpf">CPF do fiador *</label><input id="fiador-cpf" type="text" inputmode="numeric" placeholder="000.000.000-00"></div>
+<div class="field"><label for="fiador-profissao">Profissão do fiador *</label><input id="fiador-profissao" type="text"></div>
+<div class="field"><label for="fiador-renda">Renda do fiador *</label><input id="fiador-renda" type="text" inputmode="decimal" placeholder="Ex.: R$ 5.000 por mês"></div>
+<div class="field"><label for="fiador-endereco">Endereço do fiador *</label><input id="fiador-endereco" type="text"></div>
+<div class="field"><label for="doc-fiador-identidade">Identidade ou carteira de motorista do fiador (foto ou PDF) *</label><input id="doc-fiador-identidade" type="file" accept="image/*,.pdf"></div>
+<div class="field"><label for="doc-fiador-cpf">CPF do fiador (foto ou PDF) *</label><input id="doc-fiador-cpf" type="file" accept="image/*,.pdf"></div>
+<div class="field"><label for="doc-fiador-renda">Comprovante de renda do fiador (foto ou PDF) *</label><input id="doc-fiador-renda" type="file" accept="image/*,.pdf"></div>
+<div class="field"><label for="doc-fiador-matricula">Certidão do imóvel do fiador — matrícula (foto ou PDF) *</label><input id="doc-fiador-matricula" type="file" accept="image/*,.pdf"></div>
+<h3>O fiador é casado?</h3>
+<div class="fiador-opcoes"><label><input type="radio" name="fiador-casado" value="sim">Sim, é casado</label><label><input type="radio" name="fiador-casado" value="nao" checked>Não é casado</label></div>
+<div id="esposa-campos" hidden>
+<div class="field"><label for="esposa-nome">Nome completo da esposa *</label><input id="esposa-nome" type="text"></div>
+<div class="field"><label for="esposa-cpf">CPF da esposa *</label><input id="esposa-cpf" type="text" inputmode="numeric" placeholder="000.000.000-00"></div>
+<div class="field"><label for="esposa-profissao">Profissão da esposa *</label><input id="esposa-profissao" type="text"></div>
+<div class="field"><label for="esposa-renda">Renda da esposa *</label><input id="esposa-renda" type="text" inputmode="decimal" placeholder="Ex.: R$ 5.000 por mês"></div>
+<div class="field"><label for="doc-esposa-identidade">Identidade ou carteira de motorista da esposa (foto ou PDF) *</label><input id="doc-esposa-identidade" type="file" accept="image/*,.pdf"></div>
+</div>
+</div>
+<div class="autorizacao"><input id="autorizacao" type="checkbox" required><label for="autorizacao">Autorizo a Aluga Fácil a analisar os dados informados para aprovação da minha proposta de locação. *</label></div>
+<button class="btn" id="btn-enviar" type="submit">Enviar proposta</button>
+<p class="hint" id="status">Ao tocar no botão, sua proposta será enviada para a Aluga Fácil e você verá a confirmação aqui.</p>
+</form>
+</section>
+<footer><strong>Aluga Fácil Imóveis, Locação e vendas</strong><br><strong class="creci">CRECI PJ 5363</strong><br>Juiz de Fora/MG · (32) 3212-8979</footer>
+</main>
+<script>
+fetch('../').then(function(r){return r.text()}).then(function(html){var doc=new DOMParser().parseFromString(html,'text/html');var img=doc.querySelector('img[alt*="Aluga"]');if(img&&img.getAttribute('src'))document.getElementById('logo').src=img.getAttribute('src')}).catch(function(){});
+(function(){
+var campos=[['imovel','entry.1060493107',1],['nome','entry.749061359',1],['profissao','entry.1428571205',1],['cpf','entry.1665305274',1],['endereco','entry.404367444',1],['renda','entry.1171947929',1],['nome2','entry.1083740269',0],['profissao2','entry.1000394133',0],['cpf2','entry.2068049425',0],['endereco2','entry.891784463',0],['renda2','entry.674008985',0]];
+var fiadorBox=document.getElementById('fiador-campos');var esposaBox=document.getElementById('esposa-campos');document.querySelectorAll('input[name=fiador-casado]').forEach(function(r){r.addEventListener('change',function(){esposaBox.hidden=document.querySelector('input[name=fiador-casado]:checked').value!=='sim'})});
+document.querySelectorAll('input[name=tem-fiador]').forEach(function(r){r.addEventListener('change',function(){fiadorBox.hidden=document.querySelector('input[name=tem-fiador]:checked').value!=='sim'})});
+var UPLOAD_URL='https://script.google.com/macros/s/AKfycbz-sWnCTvLpKrUIfeC8TM7-dQZ2R4JbKYjAW5MSUGvEHUL2WdSIWkKBelzbx8Z2E6uq/exec'; // URL /exec do recebedor de anexos (Apps Script na conta da Aluga Fácil)
+var documentos=[['doc1-identidade','Primeiro locatário — identidade ou CNH',1],['doc1-endereco','Primeiro locatário — comprovante de endereço',1],['doc1-renda','Primeiro locatário — comprovante de renda',1],['doc2-identidade','Segundo locatário — identidade ou CNH',0],['doc2-endereco','Segundo locatário — comprovante de endereço',0],['doc2-renda','Segundo locatário — comprovante de renda',0],['doc-fiador-identidade','Fiador — identidade ou CNH','fiador'],['doc-fiador-cpf','Fiador — CPF','fiador'],['doc-fiador-renda','Fiador — comprovante de renda','fiador'],['doc-fiador-matricula','Fiador — certidão do imóvel (matrícula)','fiador'],['doc-esposa-identidade','Esposa do fiador — identidade ou CNH','esposa']];
+function arquivoParaBase64(file){
+return new Promise(function(resolve,reject){
+var ehImagem=file.type.indexOf('image/')===0&&file.type!=='image/heic'&&file.type!=='image/heif';
+if(!ehImagem){var r=new FileReader();r.onload=function(){resolve({base64:String(r.result).split(',')[1],tipo:file.type||'application/pdf'})};r.onerror=reject;r.readAsDataURL(file);return}
+var img=new Image(),url=URL.createObjectURL(file);
+img.onload=function(){URL.revokeObjectURL(url);var max=1600,escala=Math.min(1,max/Math.max(img.width,img.height));var c=document.createElement('canvas');c.width=Math.round(img.width*escala);c.height=Math.round(img.height*escala);c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve({base64:c.toDataURL('image/jpeg',0.82).split(',')[1],tipo:'image/jpeg'})};
+img.onerror=function(){URL.revokeObjectURL(url);var r=new FileReader();r.onload=function(){resolve({base64:String(r.result).split(',')[1],tipo:file.type})};r.onerror=reject;r.readAsDataURL(file)};
+img.src=url;
+});
+}
+var form=document.getElementById('form-locacao'),btn=document.getElementById('btn-enviar'),status=document.getElementById('status'),enviando=false,enviado=false;
+form.addEventListener('submit',function(ev){
+ev.preventDefault();
+if(enviando||enviado)return;
+var dados=new URLSearchParams();
+for(var i=0;i<campos.length;i++){var el=document.getElementById(campos[i][0]);var valor=el.value.trim();if(!valor&&campos[i][2]){status.textContent='Preencha os campos obrigatórios para enviar a proposta.';el.focus();return}if(valor)dados.append(campos[i][1],valor)}
+var temFiador=document.querySelector('input[name=tem-fiador]:checked').value==='sim';
+dados.append('entry.1047110317',temFiador?'Sim':'Não');
+var fiadorCasado=temFiador&&document.querySelector('input[name=fiador-casado]:checked').value==='sim';
+if(temFiador){var fc=[['fiador-nome','entry.899202220'],['fiador-cpf','entry.446658262'],['fiador-profissao','entry.82874831'],['fiador-renda','entry.1445259492'],['fiador-endereco','entry.711016275']];for(var f=0;f<fc.length;f++){var fe2=document.getElementById(fc[f][0]);if(!fe2.value.trim()){status.textContent='Preencha todos os dados do fiador.';fe2.focus();return}dados.append(fc[f][1],fe2.value.trim())}dados.append('entry.1044868911',fiadorCasado?'Sim':'Não');if(fiadorCasado){var ec=[['esposa-nome','entry.1116309706'],['esposa-cpf','entry.1064151074'],['esposa-profissao','entry.1268850365'],['esposa-renda','entry.720691173']];for(var e2=0;e2<ec.length;e2++){var ee=document.getElementById(ec[e2][0]);if(!ee.value.trim()){status.textContent='Preencha todos os dados da esposa do fiador.';ee.focus();return}dados.append(ec[e2][1],ee.value.trim())}}}
+if(!document.getElementById('autorizacao').checked){status.textContent='Marque a autorização para a Aluga Fácil analisar seus dados.';document.getElementById('autorizacao').focus();return}
+dados.append('entry.362535475','Autorizo a Aluga Fácil a analisar os dados informados para aprovação da minha proposta de locação.');
+dados.append('fvv','1');dados.append('pageHistory','0');
+var temSegundo=document.getElementById('nome2').value.trim()!=='';
+var selecionados=[];
+for(var d=0;d<documentos.length;d++){var input=document.getElementById(documentos[d][0]);var obrigatorio=documentos[d][2]===1||(documentos[d][2]===0&&temSegundo)||(documentos[d][2]==='fiador'&&temFiador)||(documentos[d][2]==='esposa'&&fiadorCasado);if(input.files&&input.files[0]){selecionados.push({input:input,rotulo:documentos[d][1]})}else if(obrigatorio){status.textContent='Anexe todos os documentos obrigatórios marcados com *.';input.focus();return}}
+enviando=true;btn.disabled=true;btn.textContent='Enviando…';status.textContent='Enviando seus documentos…';
+Promise.all(selecionados.map(function(s){return arquivoParaBase64(s.input.files[0]).then(function(r){return{rotulo:s.rotulo,nomeOriginal:s.input.files[0].name,tipo:r.tipo,base64:r.base64}})}))
+.then(function(arquivos){
+return fetch(UPLOAD_URL,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nomePrimeiroLocatario:document.getElementById('nome').value.trim(),arquivos:arquivos})})
+.then(function(r){return r.json()});
+})
+.then(function(respostaUpload){
+if(!respostaUpload||!respostaUpload.ok)throw new Error('upload');
+var linhas=respostaUpload.links.map(function(l){return l.rotulo+': '+l.url});
+dados.append('entry.1433624499',linhas.join('\n'));
+status.textContent='Documentos enviados. Enviando sua proposta…';
+return fetch('https://docs.google.com/forms/d/e/1FAIpQLSeYK88q_QzzvB-md_Ib39O9NztGX7U7nfSGKBYUJfVxp1ZsKg/formResponse',{method:'POST',mode:'no-cors',credentials:'omit',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:dados.toString()});
+})
+.then(function(){enviando=false;enviado=true;btn.textContent='Proposta enviada ✓';status.textContent='Proposta enviada. Obrigado! A Aluga Fácil recebeu sua proposta e seus documentos.';status.style.fontSize='20px';status.style.fontWeight='700';status.style.color='#1b7a43';btn.scrollIntoView({behavior:'smooth',block:'center'})})
+.catch(function(){enviando=false;btn.disabled=false;btn.textContent='Enviar proposta';status.textContent='Não foi possível enviar agora. Confira sua conexão e toque em Enviar proposta para tentar de novo.'});
+});
+})();
+</script>
+</body>
+</html>
