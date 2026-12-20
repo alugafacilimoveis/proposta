@@ -605,3 +605,61 @@
 </script>
 </body>
 </html>
+<!-- envio direto -->
+<script>
+(function(){
+  var form=document.querySelector('form');
+  var btn=document.getElementById('btn-wa');
+  if(!form||!btn) return;
+  var hint=document.querySelector('.hint');
+  function trocaTexto(el,de,para){ if(el && el.textContent.indexOf(de)>-1) el.textContent=el.textContent.split(de).join(para); }
+  document.querySelectorAll('p,li,span,div').forEach(function(el){
+    if(el.children.length) return;
+    trocaTexto(el,'e envie pelo WhatsApp','e toque em enviar');
+    trocaTexto(el,'A mensagem vai pronta para você conferir e tocar em enviar.','Sua proposta é enviada diretamente para a Aluga Fácil.');
+    trocaTexto(el,'Toque no botão verde para abrir o WhatsApp.','Toque no botão verde para enviar a proposta.');
+    trocaTexto(el,'Confira a mensagem já montada e envie para a Aluga Fácil.','Você verá a confirmação de envio nesta página.');
+  });
+  if(hint) hint.textContent='Ao tocar no botão, sua proposta será enviada para a Aluga Fácil e você verá a confirmação aqui.';
+  var icone=btn.querySelector('svg'); if(icone) icone.remove();
+  btn.textContent='Enviar proposta';
+  btn.removeAttribute('target'); btn.removeAttribute('rel'); btn.href='#';
+  document.addEventListener('input',function(){ btn.href='#'; btn.removeAttribute('target'); });
+  function valor(id){ var el=document.getElementById(id)||form.querySelector('[name="'+id+'"]'); return el?el.value.trim():''; }
+  function assuntos(){ var els=document.querySelectorAll('section,div,li,p'); for(var i=0;i<els.length;i++){ var t=(els[i].innerText||'').trim(); if(t.indexOf('FGTS')>-1 && t.length<600) return t.replace(/\s+/g,' '); } return 'Regra de liberação do FGTS e custo de escritura/registro, conforme combinado.'; }
+  var enviando=false, enviado=false;
+  function enviar(){
+    if(enviando||enviado) return;
+    var nome=valor('nome'), cpf=valor('cpf'), telefone=valor('telefone'), email=valor('email'), proposta=valor('proposta'), pagamento=valor('pagamento');
+    if(!nome||!cpf||!telefone||!email||!proposta||!pagamento){ if(hint) hint.textContent='Preencha todos os campos para enviar a proposta.'; if(form.reportValidity) form.reportValidity(); return; }
+    if(email.indexOf('@')<1){ if(hint) hint.textContent='Confira o e-mail informado e tente de novo.'; return; }
+    enviando=true;
+    btn.textContent='Enviando…'; btn.style.opacity='0.75'; btn.style.pointerEvents='none';
+    if(hint) hint.textContent='Enviando sua proposta…';
+    var dados=new URLSearchParams();
+    dados.append('entry.2067651520','Cobertura no Bandeirantes — Rua Sabino Francisco de Barros, 969, apto 1107, ref. 1575 — R$ 389 mil — Condomínio R$ 450/mês — IPTU R$ 226 — Visita em 19/12/2026 às 17h');
+    dados.append('entry.1933857199',nome);
+    dados.append('entry.941748430',cpf);
+    dados.append('entry.1805856254',telefone);
+    dados.append('entry.1987496190',email);
+    dados.append('entry.1926415745',proposta);
+    dados.append('entry.1733245080',pagamento);
+    dados.append('entry.1175500855',assuntos());
+    dados.append('fvv','1'); dados.append('pageHistory','0');
+    fetch('https://docs.google.com/forms/d/e/1FAIpQLScHbWqNi3VfnzAsr_Z8uDFpKWYShL3m5FDux8FKzvkGEgAqrQ/formResponse',{method:'POST',mode:'no-cors',credentials:'omit',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:dados.toString()})
+    .then(function(){
+      enviando=false; enviado=true;
+      btn.textContent='Proposta enviada ✓'; btn.style.opacity='1';
+      if(hint){ hint.textContent='Proposta enviada. Obrigado! A Aluga Fácil recebeu sua proposta.'; hint.style.fontSize='20px'; hint.style.fontWeight='700'; hint.style.color='#1b7a43'; }
+      btn.scrollIntoView({behavior:'smooth',block:'center'});
+    })
+    .catch(function(){
+      enviando=false;
+      btn.textContent='Enviar proposta'; btn.style.opacity='1'; btn.style.pointerEvents='';
+      if(hint) hint.textContent='Não foi possível enviar agora. Confira sua conexão e toque em Enviar proposta para tentar de novo.';
+    });
+  }
+  document.addEventListener('click',function(ev){ if(ev.target===btn||btn.contains(ev.target)){ ev.preventDefault(); ev.stopPropagation(); enviar(); } },true);
+  document.addEventListener('submit',function(ev){ ev.preventDefault(); ev.stopPropagation(); enviar(); },true);
+})();
+</script>
