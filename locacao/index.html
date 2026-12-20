@@ -66,7 +66,7 @@ footer{text-align:center;color:var(--muted);line-height:1.6;margin-top:26px;font
 <script>
 fetch('../').then(function(r){return r.text()}).then(function(html){var doc=new DOMParser().parseFromString(html,'text/html');var img=doc.querySelector('img[alt*="Aluga"]');if(img&&img.getAttribute('src'))document.getElementById('logo').src=img.getAttribute('src')}).catch(function(){});
 (function(){
-var campos=[['nome','entry.1400544750'],['profissao','entry.927767186'],['cpf','entry.930470239'],['endereco','entry.588631371'],['ref1-nome','entry.1879539880'],['ref1-telefone','entry.2074041251'],['ref2-nome','entry.1983940505'],['ref2-telefone','entry.1488067646'],['fam1-nome','entry.1303833712'],['fam1-telefone','entry.734095937'],['fam2-nome','entry.34519451'],['fam2-telefone','entry.861271418'],['imob-nome','entry.519004622'],['imob-telefone','entry.1547317917'],['renda','entry.1209775344']];
+var campos=[['nome','entry.1400544750'],['profissao','entry.927767186'],['cpf','entry.930470239'],['endereco','entry.588631371'],['ref1-nome','entry.1879539880'],['ref1-telefone','entry.2074041251'],['ref2-nome','entry.1983940505'],['ref2-telefone','entry.1488067646'],['fam1-nome','entry.1303383712'],['fam1-telefone','entry.734095937'],['fam2-nome','entry.34519451'],['fam2-telefone','entry.861271418'],['imob-nome','entry.519004622'],['imob-telefone','entry.1547317917'],['renda','entry.1209775344']];
 var form=document.getElementById('form-locacao'),btn=document.getElementById('btn-enviar'),status=document.getElementById('status'),enviando=false,enviado=false;
 form.addEventListener('submit',function(ev){
 ev.preventDefault();
